@@ -1,0 +1,22 @@
+parameter,value,unit,rationale
+policies,10000,annual policies,Sample size for each book
+seed,42,integer,First and displayed seed
+runs,100,seeds,Consecutive seeds starting at 42
+share,0.3,probability,Elevated risk share in expectation
+mix,0.45,probability,Elevated share stress
+freq_s,0.08,claims per year,Standard Poisson mean
+freq_e,0.16,claims per year,Elevated Poisson mean
+sev_s,5000,USD,Standard lognormal arithmetic mean
+sev_e,8000,USD,Elevated lognormal arithmetic mean
+sigma,1,log scale,Log severity standard deviation
+shock,1.2,multiplier,Scale losses before settlement
+price_s,850,USD,Standard annual base premium
+price_e,1950,USD,Elevated annual base premium
+discount_low,0,proportion,Lowest deductible
+discount_middle,0.08,proportion,Middle deductible
+discount_high,0.18,proportion,Highest deductible
+fixed,80,USD,Annual expense per contract
+variable,0.15,proportion,Expense share of premium
+target,0.05,proportion,Target underwriting margin
+reserve,1000,USD,Smaller emergency fund
+large,5000,USD,Illustrative larger emergency fund

@@ -1,0 +1,60 @@
++ python3 --version
+Python 3.12.16
++ python3 tests/check_example.py
+Insurer pays 1500. Customer pays 800. Required premium in pricing example is 850.
++ python3 -m unittest discover -s tests -v
+test_claim_free_households_survive (test_contracts.ContractTests.test_claim_free_households_survive) ... ok
+test_dossier_example (test_contracts.ContractTests.test_dossier_example) ... ok
+test_each_claim_and_annual_totals (test_contracts.ContractTests.test_each_claim_and_annual_totals) ... ok
+test_higher_deductible_cannot_increase_payment (test_contracts.ContractTests.test_higher_deductible_cannot_increase_payment) ... ok
+test_invalid_amounts (test_contracts.ContractTests.test_invalid_amounts) ... ok
+test_orphan_and_duplicate_claims (test_contracts.ContractTests.test_orphan_and_duplicate_claims) ... ok
+test_payment_boundaries (test_contracts.ContractTests.test_payment_boundaries) ... ok
+test_all_zero_book (test_study.SimulationTests.test_all_zero_book) ... ok
+test_bad_loss (test_study.SimulationTests.test_bad_loss) ... ok
+test_cap_and_claim_free (test_study.SimulationTests.test_cap_and_claim_free) ... ok
+test_independent_payment_replay (test_study.SimulationTests.test_independent_payment_replay) ... ok
+test_price_edit (test_study.SimulationTests.test_price_edit) ... ok
+test_reproducible (test_study.SimulationTests.test_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.042s
+
+OK
++ python3 -m src.run_m1 --out runs/fixture
+SYNTHETIC | 10 households | 10 claims | 30 claim-option rows | 30 household-option rows
+deductible_usd loss_usd paid_usd retained_usd difference_usd
+500.00 363800.02 307500.01 56300.01 0.00
+1000.00 363800.02 305000.00 58800.02 0.00
+2500.00 363800.02 299500.00 64300.02 0.00
+PASS | each option reconciles to original losses
+Saved: runs/fixture
++ python3 -m src.simulate --out runs/review
+30,000 policy options | 2,700 group results | 100 seeds | 3 scenarios
+     scenario  deductible  margin  margin_p05  margin_p95  required   offered  mean_cost  over_reserve
+         Base         500  0.2642      0.2130      0.3161  863.8450 1179.7393  1233.4705        0.0003
+         Base        1000  0.2583      0.2035      0.3136  802.7466 1085.3602  1187.9701        0.0058
+         Base        2500  0.3111      0.2518      0.3670  651.7146  967.3862  1190.8218        0.0888
+Severity +20%         500  0.1535      0.0946      0.2145 1027.1834 1179.7393  1235.7612        0.0003
+Severity +20%        1000  0.1388      0.0757      0.2040  964.9486 1085.3602  1191.1699        0.0058
+Severity +20%        2500  0.1846      0.1134      0.2545  804.6009  967.3862  1201.4741        0.0914
+ Elevated 45%         500  0.2430      0.2013      0.2876 1019.8808 1344.1178  1404.6326        0.0004
+ Elevated 45%        1000  0.2346      0.1904      0.2810  951.2074 1236.5884  1352.0418        0.0070
+ Elevated 45%        2500  0.2850      0.2366      0.3336  778.4175 1102.1766  1355.8620        0.0997
++ python3 -m src.verify runs/review
+PASS: policy totals, customer costs, claim counts, option pairing and underwriting identities
+Standard  500   theory 359.80   simulated 360.34   difference +0.15%
+Standard 1000   theory 323.10   simulated 323.69   difference +0.18%
+Standard 2500   theory 237.54   simulated 238.06   difference +0.22%
+Elevated  500   theory 1192.79   simulated 1196.79   difference +0.34%
+Elevated 1000   theory 1115.46   simulated 1119.35   difference +0.35%
+Elevated 2500   theory 912.76   simulated 916.30   difference +0.39%
+PASS: all six pooled loss costs within 5% of closed-form values
++ python3 -m src.plot runs/review
+Saved runs/review/tradeoff.png
++ python3 -m src.check_workbook model/Home_Deductibles.xlsx runs/review
+PASS: 5 sheets, 30,000 rows, 3 portfolio totals, 6 pricing rows, 12 customer rows, 27 sensitivity rows
++ diff -r reports/milestone_1 runs/fixture
++ diff -r -x tradeoff.png reports/study runs/review
++ echo 'PASS | all ten CSV files reproduced byte for byte'
+PASS | all ten CSV files reproduced byte for byte

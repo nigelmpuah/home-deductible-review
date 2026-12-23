@@ -1,0 +1,7 @@
+provider,url,release,retrieved,filename,one_row,units,key,licence,transformations
+Portfolio workshop Project A dossier,,project brief,,assumptions.csv,contract parameter,USD or counts,parameter,user-provided brief,Retain per-claim terms and fixed fixture settings
+Portfolio workshop Project A dossier,,project brief,,portfolio.csv,simulation parameter,mixed,parameter,user-provided brief,Transcribe design and add a second emergency fund of USD 5000
+Synthetic test book,,Milestone 1,,tests/fixtures/synthetic_households.csv,household,policy-year,household_id,synthetic,Fixed examples
+Synthetic test book,,Milestone 1,,tests/fixtures/synthetic_claims.csv,claim,USD,claim_id,synthetic,Fixed examples including cap and deductible boundaries
+NumPy generator,https://numpy.org/doc/stable/reference/random/generator.html,background only,,,documentation,,,link only,No external data imported
+Loss Data Analytics,https://openacttexts.github.io/LDAVer2/ChapClaimSeverity.html,background only,,,severity and modified losses,,,link only,No external data imported
