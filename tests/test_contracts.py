@@ -1,7 +1,7 @@
-"""Independent expected values for the milestone 1 synthetic contract fixture."""
+"""Independent expected values for the fixed ten-household portfolio."""
 import unittest
 from src.contracts import calculate, cents, settle
-from src.run_m1 import check, inputs
+from src.check_contracts import check, inputs
 
 
 class ContractTests(unittest.TestCase):
@@ -9,7 +9,7 @@ class ContractTests(unittest.TestCase):
         self.hh, self.claims, self.spec = inputs()
         self.detail, self.annual = calculate(self.hh, self.claims, self.spec)
 
-    def test_dossier_example(self):
+    def test_two_claims_apply_two_deductibles(self):
         rows = [r for r in self.annual if r[0] == "H02" and r[2] == 50000]
         self.assertEqual(rows, [("H02", "standard", 50000, 2, 230000, 150000, 80000)])
 

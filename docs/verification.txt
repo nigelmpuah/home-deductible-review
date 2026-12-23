@@ -1,15 +1,14 @@
-+ python3 --version
-Python 3.12.16
++ set -e
 + python3 tests/check_example.py
 Insurer pays 1500. Customer pays 800. Required premium in pricing example is 850.
 + python3 -m unittest discover -s tests -v
 test_claim_free_households_survive (test_contracts.ContractTests.test_claim_free_households_survive) ... ok
-test_dossier_example (test_contracts.ContractTests.test_dossier_example) ... ok
 test_each_claim_and_annual_totals (test_contracts.ContractTests.test_each_claim_and_annual_totals) ... ok
 test_higher_deductible_cannot_increase_payment (test_contracts.ContractTests.test_higher_deductible_cannot_increase_payment) ... ok
 test_invalid_amounts (test_contracts.ContractTests.test_invalid_amounts) ... ok
 test_orphan_and_duplicate_claims (test_contracts.ContractTests.test_orphan_and_duplicate_claims) ... ok
 test_payment_boundaries (test_contracts.ContractTests.test_payment_boundaries) ... ok
+test_two_claims_apply_two_deductibles (test_contracts.ContractTests.test_two_claims_apply_two_deductibles) ... ok
 test_all_zero_book (test_study.SimulationTests.test_all_zero_book) ... ok
 test_bad_loss (test_study.SimulationTests.test_bad_loss) ... ok
 test_cap_and_claim_free (test_study.SimulationTests.test_cap_and_claim_free) ... ok
@@ -18,10 +17,10 @@ test_price_edit (test_study.SimulationTests.test_price_edit) ... ok
 test_reproducible (test_study.SimulationTests.test_reproducible) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.042s
+Ran 13 tests in 0.049s
 
 OK
-+ python3 -m src.run_m1 --out runs/fixture
++ python3 -m src.check_contracts --out runs/fixture
 SYNTHETIC | 10 households | 10 claims | 30 claim-option rows | 30 household-option rows
 deductible_usd loss_usd paid_usd retained_usd difference_usd
 500.00 363800.02 307500.01 56300.01 0.00
@@ -54,7 +53,7 @@ PASS: all six pooled loss costs within 5% of closed-form values
 Saved runs/review/tradeoff.png
 + python3 -m src.check_workbook model/Home_Deductibles.xlsx runs/review
 PASS: 5 sheets, 30,000 rows, 3 portfolio totals, 6 pricing rows, 12 customer rows, 27 sensitivity rows
-+ diff -r reports/milestone_1 runs/fixture
++ diff -r reports/contract_checks runs/fixture
 + diff -r -x tradeoff.png reports/study runs/review
-+ echo 'PASS | all ten CSV files reproduced byte for byte'
-PASS | all ten CSV files reproduced byte for byte
++ echo 'All ten CSV files match.'
+All ten CSV files match.

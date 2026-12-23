@@ -1,4 +1,4 @@
-"""Synthetic milestone 1. Money in the calculations is integer cents."""
+"""Per-claim settlement for synthetic policies. All amounts are integer cents."""
 from collections import Counter
 from decimal import Decimal, InvalidOperation
 

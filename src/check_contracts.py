@@ -1,4 +1,4 @@
-"""Run only the fixed synthetic ten-household test. No external packages."""
+"""Reconcile per-claim settlements with annual totals for the fixed test portfolio."""
 import argparse
 import csv
 import shutil

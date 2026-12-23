@@ -1,13 +1,32 @@
-# Decision log
+# How the contracts were compared
 
+## Matching claims across deductibles
 
-## 23 December 2026 • Study design
+Each trial represents 10,000 households insured for one year. I generated the claims once, then settled them under each deductible. If I had generated a fresh portfolio for each option, an unusually severe year could have made one discount look less profitable purely by chance.
 
-- **Population.** Each household has one annual policy and one risk class. The share is a Bernoulli probability, so the observed mix varies. Seed 42 has 6,957 standard and 3,043 elevated households. The fixed ten-household example uses no random draws. Its contract parameters live in assumptions.csv. The simulation uses portfolio.csv for its seed and other settings.
-- **Frequency and severity.** Annual Poisson means are 0.08 and 0.16. Conditional claim sizes are independent lognormal amounts with log standard deviation 1.0. Set the log location to log(arithmetic mean) minus half the log variance to achieve means of $5,000 and $8,000. Expected ground-up losses are $400 and $1,280. There is no trend, dependence across homes, geographic concentration, catastrophe component or inflation in the base case.
-- **Contract.** Each gross claim is rounded to cents after any stress. Pay the lesser of $100,000 and the positive part of loss less the deductible. The household bears the difference, including loss above the cap. Accumulate into arrays initialized for every household, including claim-free years. Check every option against the same gross losses and require nonincreasing insurer payments. The loss elimination ratio excludes the cap and equals one minus aggregate payment before capping divided by gross loss. A zero denominator yields an undefined value.
-- **Prices.** Base premiums are $850 and $1,950, discounted by 0%, 8% or 18% in ascending deductible order. The whole annual premium is earned. Expenses are $80 per policy plus 15% of premium. Underwriting profit is premium less payments and expenses. Required price divides mean claims plus $80 by 0.80 to allow 15% variable expenses and a 5% margin. Investment income, taxes, reinsurance and capital charges are omitted.
-- **Comparison.** Seeds 42 through 141 define independent simulated books. Reuse the claims across all options to isolate contract effects. Compare profit and margin against the $500 option within each seed. Average group results across books with equal weight and use linear interpolation for quantiles. Ranges describe simulation variability conditional on the inputs. They exclude parameter and model uncertainty.
-- **Stress.** Scale original losses by 1.2 before settlement with frequency unchanged. Separately regenerate claims using a 45% elevated probability with the same seeds. No combined stress. Prices stay fixed so that the required premium can be compared with the current price.
-- **Savings.** Count retained loss strictly above the balance. The $1,000 threshold follows the exercise. The illustrative $5,000 threshold covers two full $2,500 deductibles. Assume the whole balance is available and premiums are budgeted separately. Household choice and the effect of deductibles on reporting are unknown.
-- **Validation.** Compare the vectorized calculation with an independent claim-by-claim function. Compare pooled annual payments with frequency times the difference between two lognormal expected excess losses, evaluated at the deductible and at deductible plus cap. Use a 5% relative diagnostic tolerance for this fixed simulation. The workbook checker reconciles cached Excel values with Python outputs at the original prices.
+Seeds 42 through 141 define the 100 trials. Each household has a 30% probability of entering the elevated group. The first portfolio has 6,957 standard and 3,043 elevated risks.
+
+| Assumption | Standard | Elevated |
+| --- | ---: | ---: |
+| Mean annual claim count | 0.08 | 0.16 |
+| Mean claim amount | $5,000 | $8,000 |
+| Expected loss before insurance | $400 | $1,280 |
+| Base annual premium | $850 | $1,950 |
+
+Claim counts follow a Poisson distribution. Individual losses follow a lognormal distribution with a log standard deviation of 1. The log location equals the natural log of the arithmetic mean less half the log variance. The two groups differ in both frequency and severity.
+
+## Settlement and pricing
+
+Each claim is rounded to cents. The insurer pays the portion above the deductible up to $100,000 per occurrence. The household pays the remainder. For example, two claims of $300 and $2,000 at a $500 deductible leave the household with $800 of loss. Applying one deductible to the year's combined losses would understate that amount by $300.
+
+The three annual discounts are 0%, 8% and 18% at $500, $1,000 and $2,500 respectively. Expenses equal $80 per policy plus 15% of premium. Underwriting margin is profit after claims and expenses divided by premium. To earn 5%, the required premium equals mean paid loss plus $80, divided by 0.80.
+
+The loss elimination ratio isolates the deductible. It measures the share of gross loss removed before the payment cap applies. It is undefined when total loss is zero. The savings test counts annual retained losses strictly above each balance. Premium is budgeted separately.
+
+## Uncertainty and sensitivity
+
+I calculated ratios from total dollars within each group and trial. Each trial receives equal weight in the reported averages. The paired changes compare each option with $500 within the same trial. The middle 90% spans the 5th and 95th percentiles of those changes.
+
+The severity scenario scales each gross loss by 1.2 before settlement. The mix scenario regenerates the portfolio with a 45% probability of elevated risk. Each scenario keeps premiums fixed. Neither includes claim inflation over multiple years, catastrophe clustering, behavioral responses or changes in demand.
+
+The [verification results](verification.txt) compare simulated payments with an independent calculation. For a claim amount X, deductible d and payment cap c, the expected payment is E[(X − d)⁺] − E[(X − d − c)⁺]. Multiplying by annual frequency gives the expected cost per policy. The largest relative difference across the six comparisons was 0.39%.

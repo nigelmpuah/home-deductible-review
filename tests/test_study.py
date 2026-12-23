@@ -15,7 +15,7 @@ class SimulationTests(unittest.TestCase):
             np.testing.assert_array_equal(x,y)
 
     def test_independent_payment_replay(self):
-        # Compare the NumPy calculation to the scalar contract used in milestone 1.
+        # Compare the NumPy calculation to the independent per-claim settlement function.
         _,count,ix,x = self.book
         for factor in (1,1.2):
             for d,g,p,r,u,b in contracts(self.a,self.book,factor):

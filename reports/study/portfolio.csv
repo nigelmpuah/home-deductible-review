@@ -19,4 +19,4 @@ fixed,80,USD,Annual expense per contract
 variable,0.15,proportion,Expense share of premium
 target,0.05,proportion,Target underwriting margin
 reserve,1000,USD,Smaller emergency fund
-large,5000,USD,Illustrative larger emergency fund
+large,5000,USD,Cash to cover two full high deductibles

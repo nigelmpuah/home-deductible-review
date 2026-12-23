@@ -1,10 +1,10 @@
 parameter,value,unit,rationale
 book,synthetic_fixed,fixture,Hand-selected contract boundaries and two claim-free households
-seed,none,identifier,No sampling in milestone 1
+seed,none,identifier,Deterministic contract checks
 policy_years,1,years per household,One annual observation per household
 standard,7,households,70 percent of this fixed book
 elevated,3,households,30 percent of this fixed book
-deductible_low,500,USD per claim,Dossier option 1
-deductible_middle,1000,USD per claim,Dossier option 2
-deductible_high,2500,USD per claim,Dossier option 3
+deductible_low,500,USD per claim,Reference contract with no discount
+deductible_middle,1000,USD per claim,Middle deductible for the affordability comparison
+deductible_high,2500,USD per claim,Highest deductible and largest premium discount
 payment_cap,100000,USD per claim,Applied after each deductible
